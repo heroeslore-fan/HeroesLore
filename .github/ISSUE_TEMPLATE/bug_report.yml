@@ -1,0 +1,52 @@
+name: 버그 신고
+description: 게임에서 이상한 점을 알려 주세요
+title: "[버그] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        신고해 주셔서 고맙습니다. 아는 만큼만 적어 주셔도 됩니다.
+        스크린샷이나 영상이 있으면 아래 칸에 끌어다 놓으면 올라갑니다.
+  - type: dropdown
+    id: title
+    attributes:
+      label: 어느 편인가요?
+      options:
+        - 영웅서기 제로
+        - 영웅서기 1편
+        - 영웅서기 2편
+        - 영웅서기 3편
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: 어디서 했나요?
+      options:
+        - PC (exe)
+        - 휴대폰 (APK)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 버전
+      description: 받은 파일 이름의 숫자 (예 0.1.1). 모르면 비워 두세요.
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요?
+      description: 어디(마을·맵·메뉴)에서 무엇을 하다가 어떻게 됐는지
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 다시 일으키는 방법
+      description: 아는 경우만. 예) 1. 상점에서 판매 탭 2. 가방 7 선택 3. 멈춤
+  - type: textarea
+    id: shots
+    attributes:
+      label: 스크린샷 / 영상 / 세이브 파일
+      description: 끌어다 놓기. 세이브는 zip으로 묶어 올리면 됩니다.
