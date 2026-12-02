@@ -8,28 +8,23 @@ body:
       value: |
         신고해 주셔서 고맙습니다. 아는 만큼만 적어 주셔도 됩니다.
         스크린샷이나 영상이 있으면 아래 칸에 끌어다 놓으면 올라갑니다.
-  - type: dropdown
+  - type: checkboxes
     id: title
     attributes:
       label: 어느 편인가요?
-      description: 여러 편에서 같은 일이 있으면 모두 고르세요.
-      multiple: true
+      description: 해당하는 편에 체크하세요. 여러 편이면 모두 체크.
       options:
-        - 영웅서기 제로
-        - 영웅서기 1편
-        - 영웅서기 2편
-        - 영웅서기 3편
-    validations:
-      required: true
-  - type: dropdown
+        - label: 영웅서기 제로
+        - label: 영웅서기 1편
+        - label: 영웅서기 2편
+        - label: 영웅서기 3편
+  - type: checkboxes
     id: device
     attributes:
       label: 어디서 했나요?
       options:
-        - PC (exe)
-        - 휴대폰 (APK)
-    validations:
-      required: true
+        - label: PC (exe)
+        - label: 휴대폰 (APK)
   - type: input
     id: version
     attributes:
