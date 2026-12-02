@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영웅서기 팬 포팅 — 버그 신고</title>
+<style>
+  :root { --bg:#14161c; --card:#1d2029; --line:#2e3240; --text:#e8e6e0; --dim:#9a9aa6; --gold:#d9b25f; --on:#3a5a8c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:24px; margin:0 0 4px; color:var(--gold); }
+  .sub { color:var(--dim); margin:0 0 24px; font-size:14px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .q > label, .q > .label { display:block; font-weight:600; margin-bottom:4px; }
+  .q .hint { color:var(--dim); font-size:13px; margin:0 0 10px; }
+  .req { color:#e07a6a; font-size:13px; margin-left:4px; }
+  .chips { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:8px; }
+  .chip { appearance:none; border:1px solid var(--line); background:#252935; color:var(--text); border-radius:10px;
+          padding:14px 10px; font:inherit; cursor:pointer; text-align:center; touch-action:manipulation; }
+  .chip[aria-pressed="true"] { background:var(--on); border-color:#6d93d1; font-weight:600; }
+  .chip[aria-pressed="true"]::before { content:"✓ "; }
+  input[type=text], textarea { width:100%; background:#12141a; color:var(--text); border:1px solid var(--line);
+          border-radius:8px; padding:10px; font:inherit; }
+  textarea { min-height:110px; resize:vertical; }
+  .send { width:100%; padding:16px; font:inherit; font-size:18px; font-weight:700; border:0; border-radius:12px;
+          background:var(--gold); color:#1a1408; cursor:pointer; margin-top:6px; }
+  .err { color:#e07a6a; min-height:1.4em; margin:8px 0 0; font-size:14px; }
+  .note { color:var(--dim); font-size:13px; margin-top:18px; }
+  .note b { color:var(--text); }
+  a { color:#8fb4ee; }
+</style>
+</head>
+<body>
+<main>
+  <h1>버그 신고</h1>
+  <p class="sub">영웅서기 팬 포팅판에서 이상한 점을 알려 주세요. 아는 만큼만 적어 주셔도 됩니다.</p>
+
+  <div class="q">
+    <div class="label">어느 편인가요?<span class="req">필수</span></div>
+    <p class="hint">눌러서 고르세요. 여러 편이면 모두 눌러도 됩니다.</p>
+    <div class="chips" id="title">
+      <button type="button" class="chip" aria-pressed="false">영웅서기 제로</button>
+      <button type="button" class="chip" aria-pressed="false">영웅서기 1편</button>
+      <button type="button" class="chip" aria-pressed="false">영웅서기 2편</button>
+      <button type="button" class="chip" aria-pressed="false">영웅서기 3편</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="label">어디서 했나요?<span class="req">필수</span></div>
+    <div class="chips" id="device">
+      <button type="button" class="chip" aria-pressed="false">PC (exe)</button>
+      <button type="button" class="chip" aria-pressed="false">휴대폰 (APK)</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <label for="version">버전</label>
+    <p class="hint">받은 파일 이름의 숫자 (예 0.1.1). 모르면 비워 두세요.</p>
+    <input type="text" id="version" inputmode="decimal" placeholder="0.1.1">
+  </div>
+
+  <div class="q">
+    <label for="what">무슨 일이 있었나요?<span class="req">필수</span></label>
+    <p class="hint">어디(마을·맵·메뉴)에서 무엇을 하다가 어떻게 됐는지</p>
+    <textarea id="what"></textarea>
+  </div>
+
+  <div class="q">
+    <label for="steps">다시 일으키는 방법</label>
+    <p class="hint">아는 경우만. 예) 1. 상점에서 판매 탭 2. 가방 7 선택 3. 멈춤</p>
+    <textarea id="steps"></textarea>
+  </div>
+
+  <button type="button" class="send" id="send">신고 보내기</button>
+  <p class="err" id="err"></p>
+
+  <p class="note">
+    <b>보내기</b>를 누르면 GitHub 신고 화면이 열리고 적은 내용이 미리 채워져 있습니다.
+    거기서 <b>Create / Submit new issue</b>를 한 번 더 누르면 접수됩니다 (GitHub 계정 필요).
+    스크린샷·영상·세이브(zip)는 그 화면의 글 칸에 끌어다 놓으면 올라갑니다.<br>
+    받기: <a href="https://github.com/heroeslore-fan/HeroesLore/releases">릴리스 페이지</a>
+  </p>
+</main>
+<script>
+  const REPO = "heroeslore-fan/HeroesLore";
+  document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  }));
+  const picked = id => [...document.querySelectorAll("#" + id + " .chip")]
+    .filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.textContent.trim());
+  const val = id => document.getElementById(id).value.trim();
+
+  document.getElementById("send").addEventListener("click", () => {
+    const titles = picked("title"), devices = picked("device"), what = val("what");
+    const err = document.getElementById("err");
+    if (!titles.length) { err.textContent = "어느 편인지 골라 주세요."; return; }
+    if (!devices.length) { err.textContent = "PC인지 휴대폰인지 골라 주세요."; return; }
+    if (!what) { err.textContent = "무슨 일이 있었는지 적어 주세요."; return; }
+    err.textContent = "";
+    const none = "_No response_";
+    // the same "### 질문" layout as the GitHub form, so scripts/bug_inbox.py reads both
+    const body = [
+      "### 어느 편인가요?", titles.join(", "),
+      "### 어디서 했나요?", devices.join(", "),
+      "### 버전", val("version") || none,
+      "### 무슨 일이 있었나요?", what,
+      "### 다시 일으키는 방법", val("steps") || none,
+      "### 스크린샷 / 영상 / 세이브 파일", "(여기에 파일을 끌어다 놓으세요)",
+    ].join("\n\n");
+    const short = what.split("\n")[0].slice(0, 40);
+    const title = "[버그] " + titles.map(t => t.replace("영웅서기 ", "")).join("·") + " " + short;
+    const url = "https://github.com/" + REPO + "/issues/new?labels=bug&title=" +
+      encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+    window.open(url, "_blank") || (location.href = url);
+  });
+</script>
+</body>
+</html>
