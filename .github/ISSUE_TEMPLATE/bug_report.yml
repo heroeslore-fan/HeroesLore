@@ -12,6 +12,8 @@ body:
     id: title
     attributes:
       label: 어느 편인가요?
+      description: 여러 편에서 같은 일이 있으면 모두 고르세요.
+      multiple: true
       options:
         - 영웅서기 제로
         - 영웅서기 1편
